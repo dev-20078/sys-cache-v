@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050414">
+<title>Happy Birthday Nikita</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --pink: #ff55d9;
+  --purple: #b76cff;
+  --gold: #f5d69a;
+}
+
+body {
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse at 50% 40%, #21103d 0%, #090719 48%, #02020a 100%);
+  color: white;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .4;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, white 50%, transparent 100%),
+    radial-gradient(2px 2px at 80% 30%, #dbaaff 50%, transparent 100%),
+    radial-gradient(1px 1px at 60% 80%, white 50%, transparent 100%),
+    radial-gradient(1px 1px at 30% 70%, #ff8de8 50%, transparent 100%);
+  background-size: 170px 190px;
+  animation: stars 18s linear infinite;
+}
+
+@keyframes stars {
+  from { transform: translateY(0); }
+  to { transform: translateY(-190px); }
+}
+
+.page {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 25px 10px 35px;
+  isolation: isolate;
+}
+
+.top-label {
+  color: #e6c9ff;
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 5px;
+  opacity: .8;
+  margin-bottom: 12px;
+  animation: fadeIn 2s ease both;
+}
+
+h1 {
+  text-align: center;
+  font-family: monospace;
+  font-size: clamp(19px, 5.4vw, 34px);
+  line-height: 1.4;
+  letter-spacing: 2px;
+  font-weight: 900;
+
+  background: linear-gradient(
+    90deg,
+    #ff91e9,
+    #ffffff,
+    #c58aff,
+    #ff91e9
+  );
+  background-size: 250% auto;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  text-shadow: 0 0 22px #d65bff55;
+  animation: titleGlow 4s linear infinite, fadeIn 2s ease both;
+}
+
+@keyframes titleGlow {
+  to { background-position: 250% center; }
+}
+
+/* REAL NIKITA PHOTO */
+
+.portrait-area {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 12px;
+  overflow: hidden;
+}
+
+#portrait {
+  display: block;
+  width: min(96vw, 560px);
+  height: min(68svh, 720px);
+  object-fit: contain;
+  object-position: center center;
+  position: relative;
+  z-index: 2;
+
+  filter: drop-shadow(0 0 18px #b85aff66);
+
+  opacity: 0;
+  clip-path: inset(100% 0 0 0);
+  transform: scale(1.04);
+
+  animation: portraitReveal 7s cubic-bezier(.2,.7,.2,1) forwards;
+}
+
+@keyframes portraitReveal {
+  0% {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+    transform: scale(1.04);
+    filter: blur(12px);
+  }
+
+  35% {
+    opacity: 1;
+    filter: blur(5px);
+  }
+
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+    filter: blur(0) drop-shadow(0 0 18px #b85aff66);
+  }
+}
+
+.status {
+  margin-top: 5px;
+  min-height: 20px;
+  color: #cbb3ee;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-align: center;
+  opacity: .85;
+}
+
+.controls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin-top: 15px;
+  position: relative;
+  z-index: 5;
+}
+
+.action-button {
+  min-width: 205px;
+  padding: 14px 25px;
+  border: 1px solid #e9b9ff;
+  border-radius: 40px;
+
+  color: white;
+  font-family: monospace;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 2px;
+
+  background: linear-gradient(
+    120deg,
+    #56227f,
+    #a02b91,
+    #56227f
+  );
+
+  box-shadow:
+    inset 0 1px 2px #ffffff88,
+    0 0 12px #db65ff88,
+    0 0 30px #a53cff55;
+
+  cursor: pointer;
+  transition: .25s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.action-button:active {
+  transform: scale(.94);
+}
+
+#videoButton {
+  display: none;
+  background: linear-gradient(120deg, #87552b, #c18b4e, #87552b);
+  border-color: #f4d19a;
+  color: #fff;
+  box-shadow: 0 0 20px #e7b66c77;
+}
+
+#videoButton.show {
+  display: block;
+  animation: buttonAppear 1.5s ease both;
+}
+
+@keyframes buttonAppear {
+  from { opacity: 0; transform: translateY(25px) scale(.85); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.music-note {
+  color: #cba5ed;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.footer {
+  margin-top: 22px;
+  color: #8874a8;
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 380px) {
+  .page { padding-top: 18px; }
+
+  #portrait {
+    width: 96vw;
+    height: 65svh;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+  <div class="top-label">✦ A SPECIAL DAY ✦</div>
+
+  <h1>
+    HAPPY BIRTHDAY<br>
+    NIKITA
+  </h1>
+
+  <div class="portrait-area">
+
+    <img
+      id="portrait"
+      src="nikita.jpg"
+      alt="Nikita"
+    >
+
+  </div>
+
+  <div class="status" id="status">
+    PREPARING YOUR SPECIAL PORTRAIT...
+  </div>
+
+  <div class="controls">
+
+    <button class="action-button" id="musicButton">
+      ▶ PLAY MUSIC ♫
+    </button>
+
+    <div class="music-note">
+      A LITTLE MUSIC FOR YOU
+    </div>
+
+    <button class="action-button" id="videoButton">
+      ✦ OPEN YOUR SURPRISE ✦
+    </button>
+
+  </div>
+
+  <div class="footer">
+    MADE WITH LOVE · FOR NIKITA
+  </div>
+
+  <audio
+    id="birthdayMusic"
+    src="birthday-music.mp3"
+    loop
+    preload="none">
+  </audio>
+
+</main>
+
+<script>
+
+/* =====================================
+   1. REAL PHOTO REVEAL
+===================================== */
+
+const portrait = document.getElementById("portrait");
+const statusText = document.getElementById("status");
+
+const videoButton = document.getElementById("videoButton");
+
+function showVideoButton() {
+  setTimeout(() => {
+    videoButton.classList.add("show");
+  }, 1500);
+}
+
+portrait.onload = () => {
+
+  statusText.textContent = "✦ REVEALING NIKITA'S PORTRAIT ✦";
+
+  setTimeout(() => {
+    statusText.textContent = "✦ PORTRAIT COMPLETE ✦";
+    showVideoButton();
+  }, 7000);
+
+};
+
+portrait.onerror = () => {
+  statusText.textContent = "PHOTO NOT FOUND — CHECK nikita.jpg";
+};
+
+if (portrait.complete && portrait.naturalWidth > 0) {
+  portrait.onload();
+}
+
+
+/* =====================================
+   2. MUSIC BUTTON
+===================================== */
+
+const music = document.getElementById("birthdayMusic");
+const musicButton = document.getElementById("musicButton");
+
+musicButton.addEventListener("click", async () => {
+
+  if (music.paused) {
+
+    try {
+      await music.play();
+      musicButton.textContent = "Ⅱ PAUSE MUSIC";
+    } catch (error) {
+      musicButton.textContent = "MUSIC FILE NOT FOUND";
+    }
+
+  } else {
+
+    music.pause();
+    musicButton.textContent = "▶ PLAY MUSIC ♫";
+
+  }
+
+});
+
+
+/* =====================================
+   3. GOOGLE DRIVE VIDEO BUTTON
+===================================== */
+
+ /*
+  Google Drive URL is Base64 encoded.
+  This hides the plain URL from casual viewing,
+  but it is NOT secure encryption.
+ */
+
+const hiddenVideoLink =
+"aHR0cHM6Ly9kcml2ZS5nb29nbGUuY29tL2ZpbGUvZC8xMzFEdzB6VVlRYlNhZFhMYklQYVRhMGhBbXk3aHlzblQvdmlldz91c3A9ZHJpdmVzZGs=";
+
+videoButton.addEventListener("click", () => {
+
+  const decodedLink = atob(hiddenVideoLink);
+
+  window.open(
+    decodedLink,
+    "_blank",
+    "noopener,noreferrer"
+  );
+
+});
+
+</script>
+
+</body>
+</html>
